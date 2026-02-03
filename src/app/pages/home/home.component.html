@@ -1,0 +1,39 @@
+<section class="container">
+  <div class="hero-section">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Welcome to <span class="highlight">Community</span> Help Desk Portal</h1>
+        <p class="hero-description">
+          Your central hub for service tickets and announcements.
+          Stay updated with the latest support requests and community news.
+        </p>
+        <p class="hero-date">{{ now | date:'fullDate' }}</p>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&h=600&fit=crop"
+             alt="Modern Workspace"
+             class="support-image">
+      </div>
+    </div>
+  </div>
+
+  <div class="updates-section">
+    <h2>Latest Updates</h2>
+    <p class="section-subtitle">Recent service tickets and announcements</p>
+
+    <ul class="updates-list">
+      <li *ngFor="let post of latest$ | async; let i = index" class="update-item">
+        <div class="update-header">
+          <span class="update-number">#{{ post.id }}</span>
+          <span class="update-date">{{ now | date:'shortTime' }}</span>
+        </div>
+        <h3 class="update-title">{{ post.title | uppercase }}</h3>
+        <p class="update-body">{{ post.body | truncate:120 }}</p>
+      </li>
+    </ul>
+
+    <div class="action-buttons">
+      <a routerLink="/services" class="btn-primary">View All Services →</a>
+    </div>
+  </div>
+</section>

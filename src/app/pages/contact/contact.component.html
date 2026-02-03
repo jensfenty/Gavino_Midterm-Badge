@@ -1,0 +1,195 @@
+<section class="container">
+  <div class="header">
+    <h1>{{ pageTitle | uppercase }}</h1>
+    <p class="subtitle">Get in touch with our support team</p>
+  </div>
+
+  <div class="content-grid">
+    <!-- Contact Form -->
+    <div class="form-section">
+      <h2>Send us a message</h2>
+      <form #contactForm="ngForm" (ngSubmit)="onSubmit()" class="contact-form">
+
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            [(ngModel)]="formData.name"
+            #nameInput="ngModel"
+            required
+            minlength="2"
+            placeholder="Enter your full name"
+            class="form-input"
+          />
+          <span class="error-message" *ngIf="nameInput.invalid && nameInput.touched">
+            Name is required (min 2 characters)
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            [(ngModel)]="formData.email"
+            #emailInput="ngModel"
+            required
+            email
+            placeholder="your.email@example.com"
+            class="form-input"
+          />
+          <span class="error-message" *ngIf="emailInput.invalid && emailInput.touched">
+            Valid email is required
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject *</label>
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            [(ngModel)]="formData.subject"
+            #subjectInput="ngModel"
+            required
+            placeholder="Brief description of your issue"
+            class="form-input"
+          />
+          <span class="error-message" *ngIf="subjectInput.invalid && subjectInput.touched">
+            Subject is required
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Priority Level *</label>
+          <select
+            id="priority"
+            name="priority"
+            [(ngModel)]="formData.priority"
+            required
+            class="form-input"
+          >
+            <option value="">Select priority...</option>
+            <option value="low">Low - General inquiry</option>
+            <option value="medium">Medium - Need assistance</option>
+            <option value="high">High - Urgent issue</option>
+            <option value="critical">Critical - System down</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message *</label>
+          <textarea
+            id="message"
+            name="message"
+            [(ngModel)]="formData.message"
+            #messageInput="ngModel"
+            required
+            minlength="10"
+            rows="6"
+            placeholder="Describe your issue in detail..."
+            class="form-input"
+          ></textarea>
+          <span class="error-message" *ngIf="messageInput.invalid && messageInput.touched">
+            Message is required (min 10 characters)
+          </span>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            [disabled]="contactForm.invalid"
+            class="btn-submit"
+          >
+            {{ submitted ? '✓ Submitted' : 'Submit Ticket' }}
+          </button>
+          <button
+            type="button"
+            (click)="resetForm(contactForm)"
+            class="btn-reset"
+          >
+            Clear Form
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Form Preview -->
+    <div class="preview-section">
+      <h2>Form Preview</h2>
+      <div class="preview-box">
+        <div *ngIf="!hasFormData()" class="empty-preview">
+          <p>👋 Start filling out the form to see a preview here</p>
+        </div>
+
+        <div *ngIf="hasFormData()" class="preview-content">
+          <div class="preview-header">
+            <h3>{{ 'Ticket Preview' | uppercase }}</h3>
+            <span class="preview-date">{{ submittedDate | date:'medium' }}</span>
+          </div>
+
+          <div class="preview-field">
+            <label>Submitted By:</label>
+            <p class="preview-value">{{ formData.name | uppercase }}</p>
+          </div>
+
+          <div class="preview-field">
+            <label>Email:</label>
+            <p class="preview-value">{{ formData.email }}</p>
+          </div>
+
+          <div class="preview-field">
+            <label>Subject:</label>
+            <p class="preview-value">{{ formData.subject | uppercase }}</p>
+          </div>
+
+          <div class="preview-field">
+            <label>Priority:</label>
+            <p class="preview-value priority-badge" [class]="'priority-' + formData.priority">
+              {{ formData.priority | uppercase }}
+            </p>
+          </div>
+
+          <div class="preview-field">
+            <label>Message:</label>
+            <p class="preview-value message-preview">{{ formData.message }}</p>
+          </div>
+
+          <div class="preview-field">
+            <label>Raw Data (JSON):</label>
+            <pre class="json-preview">{{ formData | json }}</pre>
+          </div>
+        </div>
+
+        <div *ngIf="submitted" class="success-message">
+          ✅ Your support ticket has been submitted successfully!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Information -->
+  <div class="contact-info-section">
+    <h2>Other Ways to Reach Us</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="info-icon">📧</span>
+        <h3>Email</h3>
+        <p>support@helpdeskportal.com</p>
+      </div>
+      <div class="info-card">
+        <span class="info-icon">📞</span>
+        <h3>Phone</h3>
+        <p>1-800-HELP-DESK</p>
+      </div>
+      <div class="info-card">
+        <span class="info-icon">⏰</span>
+        <h3>Hours</h3>
+        <p>Mon-Fri: 9AM - 6PM EST</p>
+      </div>
+    </div>
+  </div>
+</section>

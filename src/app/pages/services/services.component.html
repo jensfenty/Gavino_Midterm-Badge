@@ -1,0 +1,75 @@
+<section class="container">
+  <div class="header">
+    <h1>{{ pageTitle | uppercase }}</h1>
+    <p class="subtitle">Browse all service tickets and announcements</p>
+  </div>
+
+  <div class="search-section">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        [(ngModel)]="query"
+        (ngModelChange)="onSearchChange($event)"
+        placeholder="Search by title or description..."
+        class="search-input"
+      />
+      <button *ngIf="query" (click)="clearSearch()" class="clear-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="(state$ | async)?.loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading service tickets...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="(state$ | async)?.error as error" class="error-state">
+    <div class="error-icon">⚠️</div>
+    <h3>Oops! Something went wrong</h3>
+    <p>{{ error }}</p>
+    <button (click)="retry()" class="retry-btn">Try Again</button>
+  </div>
+
+  <!-- Data State -->
+  <div *ngIf="!(state$ | async)?.loading && !(state$ | async)?.error">
+    <div class="results-info">
+      <p class="result-count">
+        <strong>{{ (state$ | async)?.posts?.length || 0 }}</strong>
+        {{ (state$ | async)?.posts?.length === 1 ? 'result' : 'results' }} found
+        <span *ngIf="query" class="search-query">for "{{ query }}"</span>
+      </p>
+      <button *ngIf="query" (click)="clearSearch()" class="clear-all-btn">Clear Search</button>
+    </div>
+
+    <!-- No Results -->
+    <div *ngIf="(state$ | async)?.posts?.length === 0" class="no-results">
+      <div class="no-results-icon">📭</div>
+      <h3>No tickets found</h3>
+      <p>Try adjusting your search terms</p>
+    </div>
+
+    <!-- Service List -->
+    <ul class="services-list">
+      <li *ngFor="let post of (state$ | async)?.posts; let i = index; trackBy: trackByPostId"
+          class="service-item">
+        <div class="service-header">
+          <div class="service-meta">
+            <span class="service-id">#{{ post.id }}</span>
+            <span class="service-user">User {{ post.userId }}</span>
+          </div>
+          <span class="service-badge">Open</span>
+        </div>
+
+        <h3 class="service-title">{{ post.title | uppercase }}</h3>
+
+        <p class="service-body">{{ post.body | truncate:150 }}</p>
+
+        <div class="service-footer">
+          <button class="view-details-btn">View Details →</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
