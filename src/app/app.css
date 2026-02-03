@@ -1,0 +1,87 @@
+/* Modern Navbar with Icons */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 2.5rem;
+  background: #27fa00;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 0;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  color: #0a0a0a;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.navbar-brand:hover {
+  color: #1a1a1a;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.navbar-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #0a0a0a;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.7rem 1.3rem;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.navbar-links a:hover {
+  color: #000000;
+  background: rgba(0,0,0,0.1);
+  transform: translateY(-1px);
+}
+
+.navbar-links a.active {
+  color: #000000;
+  background: rgba(0,0,0,0.15);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.2);
+}
+
+.navbar-links a svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.3;
+}
+
+.page {
+  padding: 0;
+  margin: 0;
+  min-height: calc(100vh - 68px);
+  background: #0a0a0a;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 1.5rem;
+  }
+
+  .navbar-links {
+    gap: 0.25rem;
+  }
+
+  .navbar-links a span {
+    display: none;
+  }
+
+  .navbar-links a {
+    padding: 0.6rem;
+  }
+}
